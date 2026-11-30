@@ -3,10 +3,14 @@
 
 % Package imports go here.
 
-\usepackage{tabularx,array}
+\usepackage{tabularx}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{pdflscape}
+%\usepackage[margin=0.5in]{geometry}
 
 % Local commands go here.
-
 
 \title{Investigation of Ellipticity as a Function of the Degrees of Freedom}
 
@@ -34,17 +38,6 @@ Such a finding would allow us to manipulate the optical system in order to corre
 The results of this investigation reveal that, likely due to the nonlinear nature of second moments and ellipticity, any relationship to the degrees of freedom cannot be established. 
 Rather, the investigation implies that the common assumption that the degrees of freedom originate near zero is usually false. 
 
-% original abstract 
-
-%This technote outlines the investigation into a potential relationship between ellipticity across the focal plane of the LSST Camera and the degrees of freedom of the Simonyi Survey Telescope. 
-%The aim of this investigation was ideally to find a relationship between the behavior of the ellipticity and a particular degree of freedom or combination of degrees of freedom. 
-%Such a finding would allow us to manipulate the optical system in order to correct for ellipticity when the behavior is contributing to the degradation of the point spread function. 
-%The results of this investigation reveal that, likely due to the nonlinear nature of second moments and ellipticity, any relationship to the degrees of freedom cannot be established. 
-%Rather, the investigation implies that the common assumption that the degrees of freedom originate near zero is usually false. 
-%Without knowing the initial conditions of the optical system, it becomes difficult to infer any potential relationship to the ellipticity behavior. 
-%Ultimately, this investigation suggests that standing assumption that the initial conditions for the optical system being approximately zero is not reliable. 
-
-
 }
 
 % Change history defined here.
@@ -65,12 +58,12 @@ Rather, the investigation implies that the common assumption that the degrees of
 \section{Introduction}
 
 The Vera C. Rubin Observatory Active Optics System (AOS) relies on curvature wavefront sensing to measure and correct for offsets on the Simonyi Survey Telescope \cite{Xin2015}. 
-The AOS does this by manipulating the 50 degrees of freedom of the optical components of the telescope: the LSST Camera, the M2 secondary mirror, and the M1M3 mirror monolith consisting of the primary and tertiary mirrors. 
+The AOS does this by manipulating the 50 degrees of freedom (DOFs) of the optical components of the telescope: the LSST Camera, the M2 secondary mirror, and the M1M3 mirror monolith consisting of the primary and tertiary mirrors. 
+Of these 50 degrees of freedom, 0-9 are the rigid body DOFs from the LSST Camera and M2 which hover over the M1M3 mirror monolith, and 10-49 are the bending modes coming from the mirrors of M2 and M1M3. 
 By ensuring that the optical components of the telescope are optimally aligned, we can improve image quality and reduce optical contributions to the point spread function (PSF). 
 
 However, the ellipticity across the focal plane has been less responsive to AOS efforts to correct misalignment on the telescope. 
-Ellipticity is defined as the amount of deviation from a perfect circle or sphere. 
-On a telescope, ellipticity is measured from the components of the second-moment matrix:
+Ellipticity is defined as the amount of deviation from a perfect circle, such that on a telescope it is measured from the components of the second-moment matrix: 
 
 \begin{equation}
     I = \begin{bmatrix} I_{xx} & I_{xy} \\ I_{yx} & I_{yy} \end{bmatrix}
@@ -90,104 +83,46 @@ and
 \end{equation}
 
 where $e_{1}$ is the ellipticity along the x- and y-axes and $e_{2}$ is the ellipticity along the axes rotated by 45$^{\circ}$. 
-Both of these values are measured and reported to Rubin TV per in-focus exposure, as well as ingested in the \texttt{ConsDB}.
+Both of these values are calculated and reported to Rubin TV per in-focus exposure, as well as ingested in the \texttt{ConsDB} on the CCD level.
 
 A coherent ellipticity pattern across the focal plane is dominated by effects originating from the optical system itself \cite{Jarvis2008}. 
 However, this is less likely to be corrected by the AOS compared to other typical optical aberrations represented by the Zernike polynomials since they share a linear relationship to the total wavefront error. 
 Ellipticity, on the other hand, is represented by second moments. 
 Changing one Zernike value will linearly add or take away from the total wavefront error, while any change to the intensity distribution will change the second moments globally across the image. 
-Despite this more complex relationship, the goal of these observations was to be able to identify a correlation visually between the ellipticity and degrees of freedom and use this as a starting point to better understand the relationship.  
+This is not to imply a coherent ellipticity pattern can *only* originate from the optical system.
+External factors like tracking errors can also result in these ellipticity patterns and thus be represented in the wavefront and significantly more responsive to corrections from the AOS. 
+Despite this more complex relationship, the goal of these observations was to be able to identify a correlation visually between the ellipticity and degrees of freedom and use this as a starting point to better understand that relationship.  
 
 \section{Observation Methods}
 
-Data for this investigation was taken intermittently on the Rubin Observatory from April to September of 2025.
-For each observation, a degree of freedom was selected and perturbed by a large amount, either in degrees or microns depending on the index.
-After perturbing the selected degree of freedom, a set of 5 triplets were taken in series with either a 15 or 30 second exposure time.
-The set of 5 triplets allowed us to average over the exposures to reduce the atmospheric effects and see any expected ellipticity patterns more clearly.
+Data for this investigation was taken intermittently at the Rubin Observatory from April to September of 2025.
+For each observation, a degree of freedom was selected and perturbed with a parameter sweep, either in degrees or microns depending on the index.
+After perturbing the selected degree of freedom, a triplet was taken with either a 15 or 30 second exposure time.
+Each perturbation in the sweep constituted its own triplet, and every selected degree of freedom resulted in 5 triplets such that every dataset contained 15 exposures. 
+The set of 5 triplets allowed us to sweep the degree of freedom by applying perturbations in the structure of -1x, -0.5x, 0x, 0.5x, and 1x the offset value. 
 The offsets applied to the selected degrees of freedom are listed in Table \ref{tab:perturbations}.
-In total, the data for this investigation is comprised of 117 exposures. 
+In total, the data for this investigation is comprised of 117 datasets. 
 
-\begin{table*}
-\centering
-\caption{This table is an outline of all the perturbations applied to the degrees of freedom of the telescope. For perturbations to the bending modes or $x$, $y$, and $z$ components of the hexapods, the units are in microns. For perturbations to the hexapod tilts ($rx$ or $ry$) the units are in degrees.}
-\vspace{4pt}
-\label{tab:perturbations}
-
-\begin{tabularx}{\textwidth}{|>{\centering\arraybackslash}X|
-                              >{\centering\arraybackslash}X|
-                              >{\centering\arraybackslash}X|
-                              >{\centering\arraybackslash}X|}
-\hline
-\textbf{Cam \textit{z}} & -75.0 & \textbf{M1M3 B16} & -0.03125 \\
-\hline
-\textbf{Cam \textit{x}} & -2000.0, -2500.0 & \textbf{M1M3 B17} & -0.05 \\
-\hline
-\textbf{Cam \textit{y}} & -2000.0, -2500.0 & \textbf{M1M3 B18} & -0.05 \\
-\hline
-\textbf{Cam \textit{rx}} & -0.01, -0.05 & \textbf{M1M3 B19} & -0.0375 \\
-\hline
-\textbf{Cam \textit{ry}} & -0.01, -0.05 & \textbf{M1M3 B20} & -0.025 \\
-\hline
-\textbf{M2 \textit{z}} & -75.0 & \textbf{M2 B1} & -0.3, -0.5 \\
-\hline
-\textbf{M2 \textit{x}} & -2000.0 & \textbf{M2 B2} & -0.5 \\
-\hline
-\textbf{M2 \textit{y}} & -2000.0 & \textbf{M2 B3} & -0.5 \\
-\hline
-\textbf{M2 \textit{rx}} & -0.01 & \textbf{M2 B4} & -0.5 \\
-\hline
-\textbf{M2 \textit{ry}} & -0.01 & \textbf{M2 B5} & -0.25 \\
-\hline
-\textbf{M1M3 B1} & -0.5 & \textbf{M2 B6} & -0.5 \\
-\hline
-\textbf{M1M3 B2} & -0.5 & \textbf{M2 B7} & -0.5 \\
-\hline
-\textbf{M1M3 B3} & -0.5 & \textbf{M2 B8} & -0.25 \\
-\hline
-\textbf{M1M3 B4} & -0.375 & \textbf{M2 B9} & -0.25 \\
-\hline
-\textbf{M1M3 B5} & -0.375 & \textbf{M2 B10} & -0.25 \\
-\hline
-\textbf{M1M3 B6} & -0.5 & \textbf{M2 B11} & -0.25 \\
-\hline
-\textbf{M1M3 B7} & -0.5 & \textbf{M2 B12} & -0.25 \\
-\hline
-\textbf{M1M3 B8} & -0.25 & \textbf{M2 B13} & -0.25 \\
-\hline
-\textbf{M1M3 B9} & -0.25 & \textbf{M2 B14} & -0.2 \\
-\hline
-\textbf{M1M3 B10} & -0.25 & \textbf{M2 B15} & -0.075 \\
-\hline
-\textbf{M1M3 B11} & -0.25 & \textbf{M2 B16} & -0.075 \\
-\hline
-\textbf{M1M3 B12} & -0.1875 & \textbf{M2 B17} & -0.075 \\
-\hline
-\textbf{M1M3 B13} & N/A & \textbf{M2 B18} & -0.025 \\
-\hline
-\textbf{M1M3 B14} & -0.05 & \textbf{M2 B19} & -0.025 \\
-\hline
-\textbf{M1M3 B15} & -0.0625 & \textbf{M2 B20} & -0.025 \\
-\hline
-\end{tabularx}
-\end{table*}
+\input{alpha_table}
 
 \section{Analysis}
 
 In order to analyze this data, we compared the on-sky images to models created using \texttt{StarSharp}: a simulation package which allowed us to simulate the focal plane based on input perturbations to any of the degrees of freedom. 
-For each on-sky exposure, a corresponding model image was built with \texttt{StarSharp} to compare the expected patterns for particular bending mode. 
+For each on-sky exposure, a corresponding model image was built with \texttt{StarSharp} to compare the expected patterns for a particular DOF. 
 Expected patterns for each of the bending mode degrees of freedom can also be seen in Figures 1 and 2 of \cite{bending_modes}.
 Below, Figure \ref{fig:example_image} shows derived on-sky second moment data next to the \texttt{StarSharp} model for this investigation.
 
+% THIS MUST BE FIXED TO HAVE SEPARATE COLOR BARS AND LABEL ALPHA AND UNIT_ALPHA
 \begin{figure}
     \centering
-    \includegraphics[width=1.0\linewidth]{2025041700635_M2_B1.png}
-    \caption{Comparison between the on-sky second moment information measured using the PSF information from stars on the in-focus image and the modeled image built using \texttt{StarSharp}. This data is for the M2B1 bending mode and has a \texttt{seqnum} of 2025041700635.}
+    \includegraphics[width=1.0\linewidth]{group1_real1_model1_separate_colorbars.png}
+    \caption{Comparison between the on-sky second moment information measured using the PSF information from stars on the in-focus image and the modeled image built using \texttt{StarSharp}. This data is for the M2B1 bending mode and has a \texttt{seqnum} of 2025041700635. In this instance, the expected pattern is not recoverable in the real data. Note that the real data and modeled data use separate color bars here.}
     \label{fig:example_image}
 \end{figure}
 
 The exposures for this investigation were examined by eye and formatted into an \texttt{astropy} \texttt{Table} object. 
 Columns of the \texttt{Table} object consisted of information pulled out of the \texttt{ConsDB} and ASDF files built with metadata from the Butler.
-This formatting allowed us to easily index the observing conditions for each set of exposures and compare between images where the expected second moment patterns were visible and those were it was not. 
+This formatting allowed us to easily index the observing conditions for each set of exposures and compare between images where the expected second moment patterns were visible and those where it was not. 
 Some of this data is reflected in Figure \ref{fig:conditions}, where we can see that there is not any signification correlation between the observing conditions and the visibility of the second moment patterns. 
 Seeing measurements recorded by the DIMM, wind speeds, or even the total PSF do not seem to influence the visibility of these patterns. 
 
@@ -205,8 +140,8 @@ While Figure \ref{fig:example_image} is an instance where the expected elliptici
 
 \begin{figure}
     \centering
-    \includegraphics[width=1.0\linewidth]{2025042000586_Cam_z.png}
-    \caption{Comparison between the on-sky second moment information for an exposure where the expected pattern from \texttt{StarSharp} is recoverable in the image. This exposure is manipulating the Cam-$z$ hexapod and has a \texttt{seqnum} of 2025042000586.}
+    \includegraphics[width=1.0\linewidth]{group22_real1_model1_separate_colorbars.png}
+    \caption{Comparison between the on-sky second moment information for an exposure where the expected pattern from \texttt{StarSharp} is recoverable in the image. This exposure is manipulating the Cam-$z$ hexapod and has a \texttt{seqnum} of 2025042000586. Again, note that the real data and modeled data use separate color bars here.}
     \label{fig:visible}
 \end{figure}
 
@@ -221,12 +156,12 @@ However, due to the lack of relationship to any of the observing conditions, it 
 Rather, the reason for the unpredictable pattern visibility is coming from the optical system itself.
 
 The basis of this investigation relied upon the assumption that, when applying a perturbation to a particular degree of freedom, the perturbation is starting at or near 0. 
-If the bending mode is not beginning at or near 0, the final perturbation being applied to the telescope could be anything. 
-Part of the reason to select such large perturbations for the degrees of freedom was to account for and minimize this possibility. 
-However, it is likely that this assumption is generally not valid and interfering with the ability to isolate a given degree of freedom for study. 
-Initially, the trend that pattern-visibility was only present in hexapod DOFs was thought to be because they are less subtle than the bending modes and typically perturbed by larger amounts. 
-It is more likely that these exposures are more commonly pattern-visible because it is easier to identify the `0' of these DOFs. 
-Generally, it is more straightforward to assume a null position for the LSST Camera on the $z$-axis than the null position of a high order bending mode correcting for gravitational sag underneath the M1M3 Mirror Monolith. 
+If all the DOFs are not beginning in a null position, then the final perturbation being applied to the telescope could be anything. 
+Part of the reason to select such large perturbations for the degrees of freedom was to account for and minimize this possibility, but it appears likely that this assumption is generally not valid and interfering with the ability to isolate a given degree of freedom for study. 
+
+Initially, the trend that pattern-visibility was only present in the hexapods was thought to be because it is easier to identify the `0', or null position, of these DOFs. 
+Generally, it is more straightforward to assume a null position for the LSST Camera on the $z$-axis than the null position of a high order bending mode correcting for gravitational sag underneath the M1M3 Mirror Monolith.
+However, it is more likely that these exposures are more commonly pattern-visible since they are simply less subtle perturbations which produce larger ellipticity patterns overall.  
 
 Ellipticity has previously been noted to infrequently agree with the predicted values while on-sky, and it is possible that the failure of the `near-0' assumption is the reason for this discrepancy. 
 While the source of the unpredictable ellipticity behavior on the Rubin Observatory originates within the optical system of the telescope, the ability to further study and correct for it requires establishing a relationship between the behavior and the DOFs. 
