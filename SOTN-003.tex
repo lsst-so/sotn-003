@@ -103,257 +103,215 @@ The set of 5 triplets allowed us to sweep the degree of freedom by applying pert
 The offsets applied to the selected degrees of freedom are listed in Table \ref{tab:perturbations}.
 In total, the data for this investigation is comprised of 117 datasets. 
 
-\begin{landscape}
 \scriptsize
-\setlength{\tabcolsep}{2pt}
-\renewcommand{\arraystretch}{1.05}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.1}
 \setlength{\arrayrulewidth}{0.15pt}
 
 \begin{longtable}{
+    >{\raggedright\arraybackslash}p{0.85in}
     >{\raggedright\arraybackslash}p{0.65in}
-    >{\centering\arraybackslash}p{0.75in}
-    >{\raggedright\arraybackslash}p{1.45in}
-    >{\raggedright\arraybackslash}p{0.75in}
-    >{\centering\arraybackslash}p{0.75in}
-    >{\raggedright\arraybackslash}p{1.45in}
+    >{\raggedright\arraybackslash}p{0.85in}
     >{\raggedright\arraybackslash}p{0.65in}
-    >{\centering\arraybackslash}p{0.75in}
-    >{\raggedright\arraybackslash}p{1.45in}
+    >{\raggedright\arraybackslash}p{0.85in}
+    >{\raggedright\arraybackslash}p{0.65in}
 }
-\caption{This table outlines the chosen perturbation for each evaluated DOF and the associated multipliers for the sweeps. Most, but not all, DOFs were individually evaluated. For DOFs evaluated multiple times, each set of \texttt{alpha} and \texttt{alpha values} parameters are listed.}
-\label{tab:perturbations} \\
+\caption{Starting positions (unit $\alpha$) used for each evaluated degree of freedom (DOF). Note that each unit $\alpha$ value represents the initial perturbation for a series of 5 triplets, where each triplet in the set multiplies this offset by -1, -0.5, 0, 0.5, and 1. For example, the first M2z run with a unit $\alpha$ of -75 microns, 5 triplets are taken with 75$\mu$m, 37.5$\mu$m, 0$\mu$m, -37.5$\mu$m, and -75$\mu$m applied offsets. Note also that some degrees of freedom were tested multiple times.}
+\label{tab:unit_alpha} \\
 
-\noalign{\hrule height 0.15pt}
-\textbf{DOF} & \textbf{Unit Alpha} & \textbf{Alpha Values}
-& \textbf{DOF} & \textbf{Unit Alpha} & \textbf{Alpha Values}
-& \textbf{DOF} & \textbf{Unit Alpha} & \textbf{Alpha Values} \\
-\noalign{\hrule height 0.15pt}
+\hline
+\textbf{DOF} & \textbf{Unit Alpha} &
+\textbf{DOF} & \textbf{Unit Alpha} &
+\textbf{DOF} & \textbf{Unit Alpha} \\
+\hline
 \endfirsthead
 
-\noalign{\hrule height 0.15pt}
-\textbf{DOF} & \textbf{Unit Alpha} & \textbf{Alpha Values}
-& \textbf{DOF} & \textbf{Unit Alpha} & \textbf{Alpha Values}
-& \textbf{DOF} & \textbf{Unit Alpha} & \textbf{Alpha Values} \\
-\noalign{\hrule height 0.15pt}
+\hline
+\textbf{DOF} & \textbf{Unit Alpha} &
+\textbf{DOF} & \textbf{Unit Alpha} &
+\textbf{DOF} & \textbf{Unit Alpha} \\
+\hline
 \endhead
 
-\textbf{M2z} & -75. & -1, -0.75, -0.5, -0.25, 0, 0.25, 0.5, 0.75, 1
-& \textbf{M1M3B3} & -0.5 & -1, -0.5, 1.5e-09, 0.5, 1
-& \textbf{M2B3} & -0.50004995 & -1, -0.5, 2.6e-05, 0.5, 1 \\
-\noalign{\hrule height 0.15pt}
+\hline
+\endfoot
 
-\textbf{M2z} & -75. & -1, -0.5, 3.8e-16, 0.5, 1
-& \textbf{M1M3B4} & -0.375 & -1, -0.5, 2.4e-09, 0.5, 1
-& \textbf{M2B3} & -0.50004995 & -1, -0.5, 2.6e-05, 0.5, 1 \\
-\noalign{\hrule height 0.15pt}
+\hline
+\endlastfoot
 
-\textbf{M2z} & -75. & -1, -0.5, 0, 0.5, 1
-& \textbf{M1M3B4} & -0.375 & -1, -0.5, -2.4e-09, 0.5, 1
-& \textbf{M2B4} & -0.49996597 & -1, -0.5, 2.9e-05, 0.5, 1 \\
-\noalign{\hrule height 0.15pt}
+\textbf{M2z} & -75. &
+\textbf{M1M3B3} & -0.5 &
+\textbf{M2B3} & -0.50004995 \\
 
-\textbf{M2z} & -75. & -1, -0.5, 3.8e-16, 0.5, 1
-& \textbf{M1M3B4} & -0.375 & -1, -0.5, 2.4e-09, 0.5, 1
-& \textbf{M2B4} & -0.49999043 & -1, -0.5, 2e-05, 0.5, 1 \\
-\noalign{\hrule height 0.15pt}
+\textbf{M2z} & -75. &
+\textbf{M1M3B4} & -0.375 &
+\textbf{M2B3} & -0.50004995 \\
 
-\textbf{M2z} & -75. & -1, -0.75, -0.5, -0.25, 0, 0.25, 0.5, 0.75, 1
-& \textbf{M1M3B5} & -0.375 & -1, -0.5, -2.8e-09, 0.5, 1
-& \textbf{M2B4} & -0.49996597 & -1, -0.5, 2.9e-05, 0.5, 1 \\
-\noalign{\hrule height 0.15pt}
+\textbf{M2z} & -75. &
+\textbf{M1M3B4} & -0.375 &
+\textbf{M2B4} & -0.49996597 \\
 
-\textbf{M2x} & -2000. & -1, -0.5, 0, 0.5, 1
-& \textbf{M1M3B5} & -0.375 & -1, -0.5, -2.8e-09, 0.5, 1
-& \textbf{M2B5} & -0.24998478 & -1, -0.5, 1.4e-05, 0.5, 1 \\
-\noalign{\hrule height 0.15pt}
+\textbf{M2z} & -75. &
+\textbf{M1M3B4} & -0.375 &
+\textbf{M2B4} & -0.49999043 \\
 
-\textbf{M2x} & -2000. & -1, -0.5, 0, 0.5, 1
-& \textbf{M1M3B6} & -0.5 & -1, -0.5, 3.6e-09, 0.5, 1
-& \textbf{M2B5} & -0.24998912 & -1, -0.5, 2.2e-05, 0.5, 1 \\
-\noalign{\hrule height 0.15pt}
+\textbf{M2z} & -75. &
+\textbf{M1M3B5} & -0.375 &
+\textbf{M2B4} & -0.49996597 \\
 
-\textbf{M2x} & -2000. & -1, -0.5, 0, 0.5, 1
-& \textbf{M1M3B6} & -0.5 & -1, -0.5, 4.1e-10, 0.5, 1
-& \textbf{M2B5} & -0.24998513 & -1, -0.5, 6.6e-05, 0.5, 1 \\
-\noalign{\hrule height 0.15pt}
+\textbf{M2x} & -2000. &
+\textbf{M1M3B5} & -0.375 &
+\textbf{M2B5} & -0.24998478 \\
 
-\textbf{M2x} & -2000. & -1, -0.5, 0, 0.5, 1
-& \textbf{M1M3B6} & -0.5 & -1, -0.5, 3.6e-09, 0.5, 1
-& \textbf{M2B5} & -0.24998912 & -1, -0.5, 2.2e-05, 0.5, 1 \\
-\noalign{\hrule height 0.15pt}
+\textbf{M2x} & -2000. &
+\textbf{M1M3B6} & -0.5 &
+\textbf{M2B5} & -0.24998912 \\
 
-\textbf{M2y} & -2000. & -1, -0.5, 0, 0.5, 1
-& \textbf{M1M3B7} & -0.5 & -1, -0.5, 3.7e-10, 0.5, 1
-& \textbf{M2B6} & -0.49999537 & -1, -0.5, -3.3e-06, 0.5, 1 \\
-\noalign{\hrule height 0.15pt}
+\textbf{M2x} & -2000. &
+\textbf{M1M3B6} & -0.5 &
+\textbf{M2B5} & -0.24998513 \\
 
-\textbf{M2y} & -2000. & -1, -0.5, 0, 0.5, 1
-& \textbf{M1M3B7} & -0.5 & -1, -0.5, -3.8e-09, 0.5, 1
-& \textbf{M2B6} & -0.49999494 & -1, -0.5, -9.2e-06, 0.5, 1 \\
-\noalign{\hrule height 0.15pt}
+\textbf{M2x} & -2000. &
+\textbf{M1M3B6} & -0.5 &
+\textbf{M2B5} & -0.24998912 \\
 
-\textbf{M2rx} & -0.01 & -1, -0.5, -8.7e-17, 0.5, 1
-& \textbf{M1M3B7} & -0.5 & -1, -0.5, -3.8e-09, 0.5, 1
-& \textbf{M2B6} & -0.49999494 & -1, -0.5, -9.2e-06, 0.5, 1 \\
-\noalign{\hrule height 0.15pt}
+\textbf{M2y} & -2000. &
+\textbf{M1M3B7} & -0.5 &
+\textbf{M2B6} & -0.49999537 \\
 
-\textbf{M2rx} & -0.01 & -1, -0.5, 0, 0.5, 1
-& \textbf{M1M3B8} & -0.25 & -1, -0.5, 8.4e-10, 0.5, 1
-& \textbf{M2B7} & -0.50000071 & -1, -0.5, 4.4e-06, 0.5, 1 \\
-\noalign{\hrule height 0.15pt}
+\textbf{M2y} & -2000. &
+\textbf{M1M3B7} & -0.5 &
+\textbf{M2B6} & -0.49999494 \\
 
-\textbf{M2rx} & -0.01 & -1, -0.5, 0, 0.5, 1
-& \textbf{M1M3B8} & -0.25 & -1, -0.5, 8.4e-10, 0.5, 1
-& \textbf{M2B7} & -0.49998561 & -1, -0.5, 4.3e-09, 0.5, 1 \\
-\noalign{\hrule height 0.15pt}
+\textbf{M2rx} & -0.01 &
+\textbf{M1M3B7} & -0.5 &
+\textbf{M2B6} & -0.49999494 \\
 
-\textbf{M2ry} & -0.01 & -1, -0.5, 0, 0.5, 1
-& \textbf{M1M3B9} & -0.25 & -1, -0.5, -1.6e-09, 0.5, 1
-& \textbf{M2B7} & -0.50000071 & -1, -0.5, 4.4e-06, 0.5, 1 \\
-\noalign{\hrule height 0.15pt}
+\textbf{M2rx} & -0.01 &
+\textbf{M1M3B8} & -0.25 &
+\textbf{M2B7} & -0.50000071 \\
 
-\textbf{M2ry} & -0.01 & -1, -0.5, 0, 0.5, 1
-& \textbf{M1M3B9} & -0.25 & -1, -0.5, -6.3e-11, 0.5, 1
-& \textbf{M2B8} & -0.24998809 & -1, -0.5, -3.9e-06, 0.5, 1 \\
-\noalign{\hrule height 0.15pt}
+\textbf{M2rx} & -0.01 &
+\textbf{M1M3B8} & -0.25 &
+\textbf{M2B7} & -0.49998561 \\
 
-\textbf{M2ry} & -0.01 & -1, -0.5, 0, 0.5, 1
-& \textbf{M1M3B9} & -0.25 & -1, -0.5, -6.3e-11, 0.5, 1
-& \textbf{M2B8} & -0.24998809 & -1, -0.5, -3.9e-06, 0.5, 1 \\
-\noalign{\hrule height 0.15pt}
+\textbf{M2ry} & -0.01 &
+\textbf{M1M3B9} & -0.25 &
+\textbf{M2B7} & -0.50000071 \\
 
-\textbf{Camz} & -75. & -1, -0.5, 0, 0.5, 1
-& \textbf{M1M3B10} & -0.25 & -1, -0.5, -2e-09, 0.5, 1
-& \textbf{M2B9} & -0.25001595 & -1, -0.5, -3.9e-05, 0.5, 1 \\
-\noalign{\hrule height 0.15pt}
+\textbf{M2ry} & -0.01 &
+\textbf{M1M3B9} & -0.25 &
+\textbf{M2B8} & -0.24998809 \\
 
-\textbf{Camz} & -75. & -1, -0.5, 0, 0.5, 1
-& \textbf{M1M3B10} & -0.25 & -1, -0.5, -2e-09, 0.5, 1
-& \textbf{M2B9} & -0.25001595 & -1, -0.5, -3.9e-05, 0.5, 1 \\
-\noalign{\hrule height 0.15pt}
+\textbf{M2ry} & -0.01 &
+\textbf{M1M3B9} & -0.25 &
+\textbf{M2B8} & -0.24998809 \\
 
-\textbf{Camz} & -75. & -1, -0.5, 0, 0.5, 1
-& \textbf{M1M3B11} & -0.25 & -1, -0.5, 9.1e-10, 0.5, 1
-& \textbf{M2B10} & -0.24999281 & -1, -0.5, -8.8e-06, 0.5, 1 \\
-\noalign{\hrule height 0.15pt}
+\textbf{Camz} & -75. &
+\textbf{M1M3B10} & -0.25 &
+\textbf{M2B9} & -0.25001595 \\
 
-\textbf{Camz} & -75. & -1, -0.5, 0, 0.5, 1
-& \textbf{M1M3B11} & -0.25 & -1, -0.5, 9.1e-10, 0.5, 1
-& \textbf{M2B10} & -0.24999912 & -1, -0.5, 1.7e-05, 0.5, 1 \\
-\noalign{\hrule height 0.15pt}
+\textbf{Camz} & -75. &
+\textbf{M1M3B10} & -0.25 &
+\textbf{M2B9} & -0.25001595 \\
 
-\textbf{Camx} & -2000. & -1, -0.5, -2.3e-17, 0.5, 1
-& \textbf{M1M3B12} & -0.1875 & -1, -0.33, 0.33, 1
-& \textbf{M2B10} & -0.24999912 & -1, -0.5, 1.7e-05, 0.5, 1 \\
-\noalign{\hrule height 0.15pt}
+\textbf{Camz} & -75. &
+\textbf{M1M3B11} & -0.25 &
+\textbf{M2B10} & -0.24999281 \\
 
-\textbf{Camx} & -2500. & -1, -0.5, 0, 0.5, 1
-& \textbf{M1M3B12} & -0.1875 & -1, -0.33, 0.33, 1
-& \textbf{M2B11} & -0.24999549 & -1, -0.5, 5.6e-05, 0.5, 1 \\
-\noalign{\hrule height 0.15pt}
+\textbf{Camz} & -75. &
+\textbf{M1M3B11} & -0.25 &
+\textbf{M2B10} & -0.24999912 \\
 
-\textbf{Camx} & -2500. & -1, -0.5, 0, 0.5, 1
-& \textbf{M1M3B14} & -0.05 & -1, -0.5, -3e-09, 0.5, 1
-& \textbf{M2B11} & -0.24999474 & -1, -0.5, 4.2e-06, 0.5, 1 \\
-\noalign{\hrule height 0.15pt}
+\textbf{Camx} & -2000. &
+\textbf{M1M3B12} & -0.1875 &
+\textbf{M2B10} & -0.24999912 \\
 
-\textbf{Camx} & -2000. & -1, -0.5, -2.3e-17, 0.5, 1
-& \textbf{M1M3B14} & -0.05 & -1, -0.5, -3e-09, 0.5, 1
-& \textbf{M2B11} & -0.24999549 & -1, -0.5, 5.6e-05, 0.5, 1 \\
-\noalign{\hrule height 0.15pt}
+\textbf{Camx} & -2500. &
+\textbf{M1M3B12} & -0.1875 &
+\textbf{M2B11} & -0.24999549 \\
 
-\textbf{Camy} & -2500. & -1, -0.5, 0, 0.5, 1
-& \textbf{M1M3B15} & -0.0625 & -1, -0.5, -4.9e-09, 0.5, 1
-& \textbf{M2B12} & -0.25000624 & -1, -0.5, 1.5e-06, 0.5, 1 \\
-\noalign{\hrule height 0.15pt}
+\textbf{Camx} & -2500. &
+\textbf{M1M3B14} & -0.05 &
+\textbf{M2B11} & -0.24999474 \\
 
-\textbf{Camy} & -2000. & -1, -0.5, 0, 0.5, 1
-& \textbf{M1M3B15} & -0.0625 & -1, -0.5, -4.9e-09, 0.5, 1
-& \textbf{M2B12} & -0.25000624 & -1, -0.5, 1.5e-06, 0.5, 1 \\
-\noalign{\hrule height 0.15pt}
+\textbf{Camx} & -2000. &
+\textbf{M1M3B14} & -0.05 &
+\textbf{M2B11} & -0.24999549 \\
 
-\textbf{Camy} & -2500. & -1, -0.5, 0, 0.5, 1
-& \textbf{M1M3B16} & -0.03125 & -1, -0.5, 1.2e-08, 0.5, 1
-& \textbf{M2B13} & -0.24999934 & -1, -0.5, -5.2e-06, 0.5, 1 \\
-\noalign{\hrule height 0.15pt}
+\textbf{Camy} & -2500. &
+\textbf{M1M3B15} & -0.0625 &
+\textbf{M2B12} & -0.25000624 \\
 
-\textbf{Camy} & -2000. & -1, -0.5, 0, 0.5, 1
-& \textbf{M1M3B16} & -0.03125 & -1, -0.5, 1.2e-08, 0.5, 1
-& \textbf{M2B13} & -0.24999934 & -1, -0.5, -5.2e-06, 0.5, 1 \\
-\noalign{\hrule height 0.15pt}
+\textbf{Camy} & -2000. &
+\textbf{M1M3B15} & -0.0625 &
+\textbf{M2B12} & -0.25000624 \\
 
-\textbf{Camrx} & -0.05 & -1, -0.5, 2.6e-17, 0.5, 1
-& \textbf{M1M3B17} & -0.05 & -1, -0.5, 9.3e-09, 0.5, 1
-& \textbf{M2B14} & -0.20000197 & -1, -0.5, -3.6e-06, 0.5, 1 \\
-\noalign{\hrule height 0.15pt}
+\textbf{Camy} & -2500. &
+\textbf{M1M3B16} & -0.03125 &
+\textbf{M2B13} & -0.24999934 \\
 
-\textbf{Camrx} & -0.01 & -1, -0.5, 0, 0.5, 1
-& \textbf{M1M3B17} & -0.05 & -1, -0.5, 9.3e-09, 0.5, 1
-& \textbf{M2B14} & -0.20000197 & -1, -0.5, -3.6e-06, 0.5, 1 \\
-\noalign{\hrule height 0.15pt}
+\textbf{Camy} & -2000. &
+\textbf{M1M3B16} & -0.03125 &
+\textbf{M2B13} & -0.24999934 \\
 
-\textbf{Camrx} & -0.01 & -1, -0.5, 0, 0.5, 1
-& \textbf{M1M3B18} & -0.05 & -1, -0.5, 2.5e-09, 0.5, 1
-& \textbf{M2B15} & -0.07500293 & -1, -0.5, 3.3e-06, 0.5, 1 \\
-\noalign{\hrule height 0.15pt}
+\textbf{Camrx} & -0.05 &
+\textbf{M1M3B17} & -0.05 &
+\textbf{M2B14} & -0.20000197 \\
 
-\textbf{Camrx} & -0.05 & -1, -0.5, 2.6e-17, 0.5, 1
-& \textbf{M1M3B18} & -0.05 & -1, -0.5, 2.5e-09, 0.5, 1
-& \textbf{M2B15} & -0.07500293 & -1, -0.5, 3.3e-06, 0.5, 1 \\
-\noalign{\hrule height 0.15pt}
+\textbf{Camrx} & -0.01 &
+\textbf{M1M3B17} & -0.05 &
+\textbf{M2B14} & -0.20000197 \\
 
-\textbf{Camry} & -0.01 & -1, -0.5, 0, 0.5, 1
-& \textbf{M1M3B19} & -0.0375 & -1, -0.5, -8.3e-10, 0.5, 1
-& \textbf{M2B16} & -0.07500101 & -1, -0.5, -3.1e-05, 0.5, 1 \\
-\noalign{\hrule height 0.15pt}
+\textbf{Camrx} & -0.01 &
+\textbf{M1M3B18} & -0.05 &
+\textbf{M2B15} & -0.07500293 \\
 
-\textbf{Camry} & -0.05 & -1, -0.5, 6.9e-17, 0.5, 1
-& \textbf{M1M3B19} & -0.0375 & -1, -0.5, -8.3e-10, 0.5, 1
-& \textbf{M2B16} & -0.07500101 & -1, -0.5, -3.1e-05, 0.5, 1 \\
-\noalign{\hrule height 0.15pt}
+\textbf{Camrx} & -0.05 &
+\textbf{M1M3B18} & -0.05 &
+\textbf{M2B15} & -0.07500293 \\
 
-\textbf{Camry} & -0.01 & -1, -0.5, 0, 0.5, 1
-& \textbf{M1M3B20} & -0.025 & -1, -0.5, 1.3e-08, 0.5, 1
-& \textbf{M2B17} & -0.07499683 & -1, -0.5, -1.1e-05, 0.5, 1 \\
-\noalign{\hrule height 0.15pt}
+\textbf{Camry} & -0.01 &
+\textbf{M1M3B19} & -0.0375 &
+\textbf{M2B16} & -0.07500101 \\
 
-\textbf{Camry} & -0.05 & -1, -0.5, 6.9e-17, 0.5, 1
-& \textbf{M1M3B20} & -0.025 & -1, -0.5, 1.3e-08, 0.5, 1
-& \textbf{M2B17} & -0.07499683 & -1, -0.5, -1.1e-05, 0.5, 1 \\
-\noalign{\hrule height 0.15pt}
+\textbf{Camry} & -0.05 &
+\textbf{M1M3B19} & -0.0375 &
+\textbf{M2B16} & -0.07500101 \\
 
-\textbf{M1M3B1} & -0.5 & -1, -0.5, 6.6e-09, 0.5, 1
-& \textbf{M2B1} & -0.29167091 & -1.6, -0.71, 0.14, 0.14, 1
-& \textbf{M2B18} & -0.02499924 & -1, -0.5, 4.2e-05, 0.5, 1 \\
-\noalign{\hrule height 0.15pt}
+\textbf{Camry} & -0.01 &
+\textbf{M1M3B20} & -0.025 &
+\textbf{M2B17} & -0.07499683 \\
 
-\textbf{M1M3B1} & -0.5 & -1, -0.5, 6.6e-09, 0.5, 1
-& \textbf{M2B1} & -0.50011189 & -1, -0.5, 0.00021, 0.5, 1
-& \textbf{M2B18} & -0.02499924 & -1, -0.5, 4.2e-05, 0.5, 1 \\
-\noalign{\hrule height 0.15pt}
+\textbf{Camry} & -0.05 &
+\textbf{M1M3B20} & -0.025 &
+\textbf{M2B17} & -0.07499683 \\
 
-\textbf{M1M3B2} & -0.5 & -1, -0.5, -2.3e-09, 0.5, 1
-& \textbf{M2B1} & -0.50011189 & -1, -0.5, 0.00021, 0.5, 1
-& \textbf{M2B19} & -0.02499999 & -1, -0.5, 3.2e-05, 0.5, 1 \\
-\noalign{\hrule height 0.15pt}
+\textbf{M1M3B1} & -0.5 &
+\textbf{M2B1} & -0.29167091 &
+\textbf{M2B18} & -0.02499924 \\
 
-\textbf{M1M3B2} & -0.5 & -1, -0.5, -2.3e-09, 0.5, 1
-& \textbf{M2B1} & -0.29167091 & -1.6, -0.71, 0.14, 0.14, 1
-& \textbf{M2B19} & -0.02499999 & -1, -0.5, 3.2e-05, 0.5, 1 \\
-\noalign{\hrule height 0.15pt}
+\textbf{M1M3B1} & -0.5 &
+\textbf{M2B1} & -0.50011189 &
+\textbf{M2B18} & -0.02499924 \\
 
-\textbf{M1M3B3} & -0.5 & -1, -0.5, -2.9e-09, 0.5, 1
-& \textbf{M2B2} & -0.50003352 & -1, -0.5, 0.00088, 0.5, 1
-& \textbf{M2B20} & -0.02499907 & -1, -0.5, 1.2e-05, 0.5, 1 \\
-\noalign{\hrule height 0.15pt}
+\textbf{M1M3B2} & -0.5 &
+\textbf{M2B1} & -0.50011189 &
+\textbf{M2B19} & -0.02499999 \\
 
-\textbf{M1M3B3} & -0.5 & -1, -0.5, 1.5e-09, 0.5, 1
-& \textbf{M2B2} & -0.50003352 & -1, -0.5, 0.00088, 0.5, 1
-& \textbf{M2B20} & -0.02499907 & -1, -0.5, 1.2e-05, 0.5, 1 \\
+\textbf{M1M3B2} & -0.5 &
+\textbf{M2B1} & -0.29167091 &
+\textbf{M2B19} & -0.02499999 \\
 
-\noalign{\hrule height 0.15pt}
+\textbf{M1M3B3} & -0.5 &
+\textbf{M2B2} & -0.50003352 &
+\textbf{M2B20} & -0.02499907 \\
+
+\textbf{M1M3B3} & -0.5 &
+\textbf{M2B2} & -0.50003352 &
+\textbf{M2B20} & -0.02499907 \\
+
 \end{longtable}
-\end{landscape}
 
 \section{Analysis}
 
@@ -362,7 +320,6 @@ For each on-sky exposure, a corresponding model image was built with \texttt{Sta
 Expected patterns for each of the bending mode degrees of freedom can also be seen in Figures 1 and 2 of \cite{bending_modes}.
 Below, Figure \ref{fig:example_image} shows derived on-sky second moment data next to the \texttt{StarSharp} model for this investigation.
 
-% THIS MUST BE FIXED TO HAVE SEPARATE COLOR BARS AND LABEL ALPHA AND UNIT_ALPHA
 \begin{figure}
     \centering
     \includegraphics[width=1.0\linewidth]{group1_real1_model1_separate_colorbars.png}
