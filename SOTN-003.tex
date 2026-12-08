@@ -85,13 +85,13 @@ and
 where $e_{1}$ is the ellipticity along the x- and y-axes and $e_{2}$ is the ellipticity along the axes rotated by 45$^{\circ}$. 
 Both of these values are calculated and reported to Rubin TV per in-focus exposure, as well as ingested in the \texttt{ConsDB} on the CCD level.
 
-A coherent ellipticity pattern across the focal plane is dominated by effects originating from the optical system itself \cite{Jarvis2008}. 
-However, this is less likely to be corrected by the AOS compared to other typical optical aberrations represented by the Zernike polynomials since they share a linear relationship to the total wavefront error. 
-Ellipticity, on the other hand, is represented by second moments. 
-Changing one Zernike value will linearly add or take away from the total wavefront error, while any change to the intensity distribution will change the second moments globally across the image. 
-This is not to imply a coherent ellipticity pattern can \textit{only} originate from the optical system.
+A coherent ellipticity pattern across the focal plane often indicates effects originating from the optical system itself \cite{Jarvis2008}. 
+While the optical wavefront inferred from donut images is linearly related to perturbations of the telescope state, and can thus be used to correct the telescope optics through linear algebra, the relationship between in-focus PSF ellipticity is more complex.  
+The second moments are related to the distribution of wavefront slopes, and the wavefront itself varies over the field of view. 
+Ellipticity can also be generated from non-optical effects, for example, tracking errors.  
+Despite this additional challenge, the goal of this note is to establish a relationship between ellipticity and telescope state visually and use this as a starting point to understand that relationship more deeply.
 External factors like tracking errors can also result in these ellipticity patterns and thus be represented in the wavefront and significantly more responsive to corrections from the AOS. 
-Despite this more complex relationship, the goal of these observations was to be able to identify a correlation visually between the ellipticity and degrees of freedom and use this as a starting point to better understand that relationship.  
+
 
 \section{Observation Methods}
 
